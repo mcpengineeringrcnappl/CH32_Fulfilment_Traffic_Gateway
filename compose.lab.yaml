@@ -1,0 +1,41 @@
+name: mcp-ch32-traffic
+services:
+  gateway:
+    build:
+      context: ./backend
+    image: mcp-ch32-traffic:local
+    working_dir: /project/backend
+    volumes:
+      - ./backend:/project/backend:ro
+    command: [python, -m, uvicorn, traffic_lab:app, --host, 0.0.0.0, --port, "8320", --no-access-log]
+    healthcheck:
+      test: [CMD, python, -c, "import httpx; assert httpx.get('http://127.0.0.1:8320/health').status_code == 200"]
+      interval: 3s
+      retries: 20
+  worker-a:
+    image: mcp-ch32-traffic:local
+    working_dir: /project/backend
+    environment:
+      WORKER: worker-a
+    volumes:
+      - ./backend:/project/backend:ro
+    command: [python, -m, uvicorn, traffic_lab:app, --host, 0.0.0.0, --port, "8321", --no-access-log]
+    healthcheck:
+      test: [CMD, python, -c, "import httpx; assert httpx.get('http://127.0.0.1:8321/health').status_code == 200"]
+      interval: 3s
+      retries: 20
+  worker-b:
+    extends: worker-a
+    environment:
+      WORKER: worker-b
+  verify:
+    image: mcp-ch32-traffic:local
+    working_dir: /project/backend
+    volumes:
+      - ./backend:/project/backend:ro
+    command: [python, verify_traffic_lab.py]
+networks:
+  default:
+    ipam:
+      config:
+        - subnet: 10.252.232.0/24
