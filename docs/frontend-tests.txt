@@ -1,0 +1,15 @@
+
+> mcp-ch32-fulfilment-traffic-gateway@1.0.0 test
+> vitest run
+
+
+ RUN  v5.1.0 /tmp/chapter-frontend-twqPK6
+
+ ✓ src/WorkflowLifecycle.test.tsx (2 tests) 85ms
+ ✓ src/learning.test.tsx (10 tests) 216ms
+
+ Test Files  2 passed (2)
+      Tests  12 passed (12)
+   Start at  17:25:42
+   Duration  766ms (environment 39%, tests 25%, transform 17%, setup 11%, import 8%)
+

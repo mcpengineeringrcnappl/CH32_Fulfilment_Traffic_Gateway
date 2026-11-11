@@ -1,0 +1,225 @@
+{
+  "chapter": 32,
+  "title": "Fulfilment Traffic Gateway",
+  "concept": "MCP Gateway, Routing, Load Balancing and Traffic Management",
+  "domain": "E-commerce Fulfilment",
+  "policy": "Define routing determinism, retries, idempotency, quotas and failover semantics.",
+  "entities": [
+    "Route",
+    "backend",
+    "traffic class",
+    "quota",
+    "health signal"
+  ],
+  "capabilities": [
+    {
+      "name": "route_configuration",
+      "description": "Route configuration",
+      "server": "primary"
+    },
+    {
+      "name": "weighted_backend_selection",
+      "description": "weighted backend selection",
+      "server": "primary"
+    },
+    {
+      "name": "rate_limit",
+      "description": "rate limit",
+      "server": "primary"
+    },
+    {
+      "name": "circuit_breaker_status",
+      "description": "circuit-breaker status",
+      "server": "primary"
+    }
+  ],
+  "servers": [
+    "primary"
+  ],
+  "read_only": false,
+  "workflow": "routing-review",
+  "records": [
+    {
+      "id": "8e613a14-daab-4ca5-b969-8dd0df8bec6a",
+      "workspace": "workspace-east",
+      "subject": "subject-alpha",
+      "encounter": "encounter-alpha",
+      "title": "Route / synthetic alpha",
+      "kind": "Route",
+      "data": {
+        "backends": [
+          {
+            "name": "primary",
+            "healthy": true,
+            "circuit_open": false,
+            "weight": 80
+          },
+          {
+            "name": "secondary",
+            "healthy": true,
+            "circuit_open": false,
+            "weight": 20
+          },
+          {
+            "name": "unhealthy",
+            "healthy": false,
+            "circuit_open": true,
+            "weight": 100
+          }
+        ]
+      }
+    },
+    {
+      "id": "aa2a2023-14bf-4022-bab7-9ab64480f46a",
+      "workspace": "workspace-east",
+      "subject": "subject-beta",
+      "encounter": "encounter-beta",
+      "title": "Route / synthetic beta",
+      "kind": "Route",
+      "data": {
+        "backends": [
+          {
+            "name": "primary",
+            "healthy": true,
+            "circuit_open": false,
+            "weight": 80
+          },
+          {
+            "name": "secondary",
+            "healthy": true,
+            "circuit_open": false,
+            "weight": 20
+          },
+          {
+            "name": "unhealthy",
+            "healthy": false,
+            "circuit_open": true,
+            "weight": 100
+          }
+        ]
+      }
+    },
+    {
+      "id": "748ccfef-3ba6-4cf1-98af-6a15210008ca",
+      "workspace": "workspace-west",
+      "subject": "subject-alpha",
+      "encounter": "encounter-alpha",
+      "title": "Route / synthetic alpha",
+      "kind": "Route",
+      "data": {
+        "backends": [
+          {
+            "name": "primary",
+            "healthy": true,
+            "circuit_open": false,
+            "weight": 80
+          },
+          {
+            "name": "secondary",
+            "healthy": true,
+            "circuit_open": false,
+            "weight": 20
+          },
+          {
+            "name": "unhealthy",
+            "healthy": false,
+            "circuit_open": true,
+            "weight": 100
+          }
+        ]
+      }
+    },
+    {
+      "id": "77a7eaf0-cd3a-4c31-8057-d3d2821ff922",
+      "workspace": "workspace-west",
+      "subject": "subject-beta",
+      "encounter": "encounter-beta",
+      "title": "Route / synthetic beta",
+      "kind": "Route",
+      "data": {
+        "backends": [
+          {
+            "name": "primary",
+            "healthy": true,
+            "circuit_open": false,
+            "weight": 80
+          },
+          {
+            "name": "secondary",
+            "healthy": true,
+            "circuit_open": false,
+            "weight": 20
+          },
+          {
+            "name": "unhealthy",
+            "healthy": false,
+            "circuit_open": true,
+            "weight": 100
+          }
+        ]
+      }
+    }
+  ],
+  "example_parameters": {
+    "request_key": "sample-request-001"
+  },
+  "denied_parameters": null,
+  "parameter_schema": {
+    "type": "object",
+    "properties": {
+      "request_key": {
+        "type": "string",
+        "default": "sample-request-001",
+        "maxLength": 128,
+        "minLength": 8
+      }
+    },
+    "additionalProperties": false
+  },
+  "record_schema": {
+    "type": "object",
+    "properties": {
+      "backends": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "healthy": {
+              "type": "boolean"
+            },
+            "circuit_open": {
+              "type": "boolean"
+            },
+            "weight": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "name",
+            "healthy",
+            "circuit_open",
+            "weight"
+          ]
+        }
+      }
+    },
+    "required": [
+      "backends"
+    ]
+  },
+  "ui_port": 5205,
+  "api_port": 8032,
+  "accent": "#34746c",
+  "personas": [
+    "Platform operator",
+    "fulfilment engineer",
+    "SRE"
+  ],
+  "limitations": [
+    "Synthetic fixtures only; no external-system operation, professional decision or compliance certification.",
+    "Public local demo identities are not production authentication."
+  ]
+}
